@@ -131,7 +131,7 @@ const Footer = () => {
                 <Linkedin className="w-5 h-5" />
               </a>
               <a 
-                href="https://www.instagram.com/kale_platform"
+                href="https://www.instagram.com/kaleplatformasmaiskele/"
                 aria-label="Instagram"
                 target="_blank" 
                 rel="noopener noreferrer"

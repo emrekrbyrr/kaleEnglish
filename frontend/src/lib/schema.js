@@ -28,7 +28,7 @@ export const organizationSchema = {
       sameAs: [
         "https://kaleplatform.com",
         "https://www.linkedin.com/company/kale-platform/",
-        "https://www.instagram.com/kale_platform",
+        "https://www.instagram.com/kaleplatformasmaiskele/",
         "https://www.youtube.com/channel/UC7hO-P7SET0U-I7x8TWxwBA",
       ],
     },
