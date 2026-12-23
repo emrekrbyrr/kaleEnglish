@@ -16,7 +16,7 @@ import {
   companyInfo,
   products,
   services,
-  testimonials,
+  projects,
   clients,
   stats,
 } from "@/mock";
@@ -215,38 +215,19 @@ const HomePage = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              What Contractors Say
+              Projects That Used Our Platforms
             </h2>
-            <p className="text-lg text-slate-600">
-              Feedback from international construction and maintenance teams
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              A selection of projects in Turkey, all with platforms from our own production.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <div
-                key={index}
-                className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow h-full flex flex-col"
-              >
-                <div className="flex items-center space-x-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <svg
-                      key={i}
-                      className="w-5 h-5 text-yellow-400 fill-current"
-                      viewBox="0 0 20 20"
-                      aria-hidden="true"
-                    >
-                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-slate-600 mb-4 text-sm leading-relaxed flex-grow">
-                  "{testimonial.text}"
-                </p>
-                <div className="border-t border-gray-200 pt-4 mt-auto">
-                  <div className="font-semibold text-slate-900 text-sm">{testimonial.name}</div>
-                  <div className="text-xs text-slate-500 mt-1">{testimonial.company}</div>
-                </div>
+            {projects.map((project) => (
+              <div key={project.name} className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="font-bold text-slate-900">{project.name}</h3>
+                <p className="text-sm text-red-600 mt-1 mb-3">{project.location}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{project.text}</p>
               </div>
             ))}
           </div>

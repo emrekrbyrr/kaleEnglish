@@ -202,30 +202,27 @@ export const clients = [
   "Siltaş Yapı"
 ];
 
-export const testimonials = [
+// Real projects, as published on kaleplatform.com/projeler
+export const projects = [
   {
-    name: "David Klein",
-    company: "Munich, Germany",
-    text: "We rented KaleLift suspended platforms for a facade restoration in Munich. The modular decks felt solid, safety locks worked flawlessly, and delivery from Turkey was on schedule.",
-    rating: 5
+    name: "Central Bank, Istanbul Finance Center",
+    location: "Ataşehir, Istanbul",
+    text: "Suspended platforms built, installed and rented by our team."
   },
   {
-    name: "Maria Fernandes",
-    company: "Accra, Ghana",
-    text: "KaleLift's rental package fit our high-rise maintenance schedule in Accra. Setup guidance was clear, and their support line answered quickly across time zones.",
-    rating: 5
+    name: "General Directorate of Security",
+    location: "Ankara",
+    text: "Suspended platform installation and rental for a public building."
   },
   {
-    name: "Samuel Adeyemi",
-    company: "Lagos, Nigeria",
-    text: "Importing KaleLift systems was straightforward. Training was practical, and the equipment handled daily use without downtime for our Lagos teams.",
-    rating: 5
+    name: "Sur Yapı",
+    location: "Turkey",
+    text: "Suspended platforms for the developer's building projects."
   },
   {
-    name: "Elena Rossi",
-    company: "Milan, Italy",
-    text: "For a redevelopment project in Milan, KaleLift provided a custom platform layout and on-site checks. Build quality and documentation matched EU expectations.",
-    rating: 5
+    name: "Anadolu Agency",
+    location: "Turkey",
+    text: "Suspended platform installation and rental."
   }
 ];
 
