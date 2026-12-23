@@ -46,7 +46,7 @@ const faqSchema = {
       name: "How long does shipping take to Africa?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Shipping times vary by destination. For West Africa (Nigeria, Ghana) expect 3–5 weeks. East Africa (Kenya) 4–6 weeks. We maintain a logistics hub in Johannesburg, South Africa for faster regional distribution.",
+        text: "Shipping times vary by destination. For West Africa (Nigeria, Ghana) expect 3–5 weeks. East Africa (Kenya) 4–6 weeks. We ship directly from Turkey.",
       },
     },
     {
@@ -275,7 +275,7 @@ const RentalPage = () => {
                 <li>Long-term rental discounts</li>
                 <li>Bundle pricing for multiple systems</li>
                 <li>Flexible payment schedules</li>
-                <li>Delivery coordination within service regions</li>
+                <li>Direct shipping from Turkey to your port or site</li>
               </ul>
             </div>
             <div className="text-center">
@@ -332,8 +332,7 @@ const RentalPage = () => {
                 </h3>
                 <p className="text-sm text-slate-600 mt-2">
                   Shipping times vary by destination. For West Africa (Nigeria, Ghana) expect
-                  3–5 weeks. East Africa (Kenya) 4–6 weeks. We maintain a logistics hub in
-                  Johannesburg, South Africa for faster regional distribution.
+                  3–5 weeks. East Africa (Kenya) 4–6 weeks. We ship directly from Turkey.
                 </p>
               </div>
               <div className="bg-white rounded-2xl p-6 shadow-sm">

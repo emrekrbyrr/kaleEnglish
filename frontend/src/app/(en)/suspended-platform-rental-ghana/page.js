@@ -29,7 +29,7 @@ const ghanaData = {
     "Shipping via Tema Port with customs documentation",
     "On-site rigging guidance and safety training",
     "Modular platform lengths for complex facades",
-    "Johannesburg hub for faster West African logistics",
+    "Shipped directly from the factory in Turkey",
     "Short and long-term rental options available",
     "24/7 technical support during rental period",
   ],

@@ -58,7 +58,7 @@ const AboutPage = () => {
               <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   Founded in {companyInfo.established}, Kale Platform manufactures suspended platforms and mast climbers. KaleLift is its brand for international projects.
-                  Based in {companyInfo.address} with a logistics hub in {companyInfo.warehouseAddress}, we
+                  Based in {companyInfo.address}, we ship directly from our factory and
                   focus on reliable suspended access for Africa and Europe.
                 </p>
                 <p>
@@ -174,7 +174,7 @@ const AboutPage = () => {
             <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Location</h2>
             <p className="text-lg text-slate-600 mb-2">{companyInfo.address}</p>
             <p className="text-slate-500 mb-8">
-              Headquartered in Istanbul with a Johannesburg logistics hub for faster African deliveries
+              Made in Istanbul and shipped directly to Africa and Europe
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a

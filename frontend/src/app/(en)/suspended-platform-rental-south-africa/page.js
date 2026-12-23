@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export const metadata = pageMetadata({
   title: "Suspended Platform & Scaffold Hire South Africa | KaleLift",
   description:
-    "Suspended platform and suspended scaffold hire in South Africa, with a logistics hub in Johannesburg. Delivery to Gauteng, Cape Town and Durban.",
+    "Suspended platform and suspended scaffold hire and sales in South Africa. Shipped directly from the manufacturer to Johannesburg, Cape Town and Durban.",
   path: "/suspended-platform-rental-south-africa",
 });
 
@@ -16,38 +16,38 @@ const southAfricaData = {
   slug: "suspended-platform-rental-south-africa",
   h1: "Suspended Platform & Suspended Scaffold Hire in South Africa",
   metaDescription:
-    "KaleLift suspended platform rental in South Africa. Johannesburg logistics hub for fast delivery to Gauteng, Cape Town, and Durban. CE/TSE certified ZLP800 swing stage systems.",
+    "Suspended platform rental and sales in South Africa, shipped directly from the manufacturer in Turkey.",
   intro:
-    "KaleLift has a dedicated logistics hub in Johannesburg, Gauteng — making South Africa one of our fastest-served markets in Africa. We provide ZLP800 and ZLP630 suspended platform rental for high-rise construction, facade restoration, and industrial maintenance across Gauteng, Western Cape, and KwaZulu-Natal.",
+    "KaleLift supplies suspended platforms to South Africa directly from our factory in Istanbul. We rent and sell ZLP800 and ZLP630 class systems for high-rise construction, facade restoration and industrial maintenance in Gauteng, the Western Cape and KwaZulu-Natal.",
   intro2:
-    "Our South Africa operations support major construction projects in Sandton, Cape Town's CBD, and Durban's waterfront developments. All systems are CE and TSE certified with OHSAS-compatible documentation for South African project requirements.",
+    "All systems are CE marked and TSE certified. You receive the declaration of conformity and the user manual with the platform, for your safety file.",
   whyUs:
-    "With our Johannesburg logistics hub, South African contractors get faster lead times, lower freight costs, and direct access to our technical team for support across the country.",
+    "You deal with the manufacturer, not a reseller. The platform is configured for your building before it leaves the factory, and the same team supports you with parts and technical questions.",
   benefits: [
-    "Johannesburg warehouse hub — shortest delivery times in Africa",
-    "ZLP800 and ZLP630 certified swing stages for Gauteng projects",
+    "Shipped directly from the factory in Turkey",
+    "ZLP800 and ZLP630 class platforms for Johannesburg and Pretoria projects",
     "Supports Cape Town, Durban, and regional markets",
-    "CE/TSE certified with OHSAS-compatible documentation",
+    "CE marked, with declaration of conformity and manual",
     "On-site installation support and crew training",
-    "Same time zone support for South African project teams",
+    "Only one hour of time difference for support calls",
     "Short-term and long-term rental packages",
     "Bundle pricing for multi-platform projects",
   ],
   logistics:
-    "KaleLift's Johannesburg logistics hub in Gauteng, South Africa enables the fastest delivery times on the continent. Equipment can be distributed to Cape Town, Durban, and other South African cities from our local warehouse.",
+    "We ship by sea from Turkey to ports such as Durban and Cape Town. Inland transport to Johannesburg, Pretoria or your site can be included in the quote. We confirm the delivery time with your order.",
   logisticsDetails: [
-    { value: "Johannesburg", label: "Local logistics hub" },
-    { value: "Fastest in Africa", label: "Delivery lead times" },
-    { value: "ZA + EU docs", label: "Compliance documentation" },
+    { value: "Direct", label: "Shipping from the factory" },
+    { value: "Durban / Cape Town", label: "Entry ports" },
+    { value: "CE + EN 1808", label: "Documentation" },
   ],
   faq: [
     {
-      q: "Do you have a warehouse in South Africa?",
-      a: "Yes. KaleLift maintains a logistics hub in Johannesburg, Gauteng. This enables faster equipment dispatch to South African construction sites compared to direct Turkey-to-Africa shipping.",
+      q: "Where do the platforms ship from?",
+      a: "Directly from our factory in Istanbul, Turkey. We do not keep stock in South Africa, so plan the sea freight time into your schedule.",
     },
     {
       q: "Can you service Cape Town and Durban projects?",
-      a: "Yes. From our Johannesburg hub we can distribute suspended platform rental packages to Cape Town, Durban, Port Elizabeth, and other South African locations.",
+      a: "Yes. We ship to Durban and Cape Town, and can arrange transport to other cities. Tell us the site address and we include it in the quote.",
     },
     {
       q: "What safety standards apply for scaffold rental in South Africa?",
@@ -55,7 +55,7 @@ const southAfricaData = {
     },
     {
       q: "How quickly can you deliver suspended platforms in South Africa?",
-      a: "Due to our Johannesburg hub, delivery to Gauteng sites can be arranged significantly faster than shipping from Turkey. Contact us for current stock availability and lead times.",
+      a: "It depends on production and the sailing schedule from Turkey. Send us your start date and we will tell you in the quote whether we can meet it. For urgent short jobs, a local hire company is usually faster.",
     },
   ],
   relatedMarkets: [

@@ -27,7 +27,7 @@ const kenyaData = {
     "ZLP800 and ZLP630 rental packages for Nairobi high-rise projects",
     "CE/TSE certified — accepted on international project sites",
     "Shipping via Mombasa Port with customs documentation",
-    "Johannesburg hub reduces East African transit times",
+    "Shipped directly from the factory in Turkey",
     "Full installation and safety training support",
     "Facade access for complex structures and setbacks",
     "Monthly and project-based rental flexibility",

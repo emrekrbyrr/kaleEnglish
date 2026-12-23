@@ -30,11 +30,11 @@ const nigeriaData = {
     "Shipping via Apapa Port, Lagos or Port Harcourt",
     "On-site installation guidance and crew training",
     "24/7 technical support across time zones",
-    "Johannesburg logistics hub for faster West African delivery",
+    "Shipped directly from the factory in Turkey",
     "Flexible rental terms: weekly, monthly, project-based",
   ],
   logistics:
-    "We ship to Nigeria via Apapa Port (Lagos) and Port Harcourt Port. Our Johannesburg, South Africa logistics hub helps reduce transit times to West Africa.",
+    "We ship to Nigeria via Apapa Port (Lagos) and Port Harcourt Port. Platforms ship directly from our factory in Turkey, with no intermediary.",
   logisticsDetails: [
     { value: "3–5 weeks", label: "Avg. transit to Lagos" },
     { value: "Apapa / PHC", label: "Entry ports" },

@@ -10,7 +10,6 @@ export const companyInfo = {
   whatsapp: "902122125973",
   address: "Büyükçekmece, Istanbul, Turkey",
   streetAddress: "Güzelce Mah. Bizim Evler Sitesi 374/E",
-  warehouseAddress: "Johannesburg, Gauteng, 2001, South Africa",
   established: "2003"
 };
 

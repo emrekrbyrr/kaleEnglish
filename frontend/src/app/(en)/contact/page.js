@@ -86,16 +86,6 @@ const ContactPage = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-slate-900 mb-1">Warehouse - Africa</h3>
-                      <p className="text-slate-600">{companyInfo.warehouseAddress}</p>
-                      <p className="text-sm text-slate-500 mt-1">Storage & Distribution Center</p>
-                    </div>
-                  </div>
                 </div>
 
                 <div className="bg-gray-100 rounded-xl p-6">
@@ -129,7 +119,7 @@ const ContactPage = () => {
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl font-bold text-slate-900 mb-4">Visit Our Location</h2>
             <p className="text-slate-600 mb-8">
-              Headquartered in Istanbul with an Africa warehouse in Johannesburg for faster regional delivery.
+              We are in Büyükçekmece, Istanbul, and ship directly from Turkey to Africa and Europe.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <a
