@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { spamReason } from "@/lib/spam";
 
 export const runtime = "nodejs";
 
@@ -9,12 +10,13 @@ const sanitizeField = (value) => {
   return String(value).replace(/[\r\n]+/g, " ").trim();
 };
 
-const buildEmailBody = ({ name, email, phone, company, message }) => {
+const buildEmailBody = ({ name, email, phone, company, message, page }) => {
   return [
     `Name: ${name}`,
     `Email: ${email}`,
     phone ? `Phone: ${phone}` : null,
     company ? `Company: ${company}` : null,
+    page ? `Page: ${page}` : null,
     "",
     "Message:",
     message,
@@ -32,6 +34,7 @@ export async function POST(request) {
       phone: sanitizeField(payload?.phone),
       company: sanitizeField(payload?.company),
       message: sanitizeField(payload?.message),
+      page: sanitizeField(payload?.page).slice(0, 200),
     };
 
     const missing = REQUIRED_FIELDS.filter((field) => !data[field]);
@@ -40,6 +43,14 @@ export async function POST(request) {
         { error: `Missing required fields: ${missing.join(", ")}.` },
         { status: 400 }
       );
+    }
+
+    // Answer with an error, not a fake success, so that a real person who is
+    // blocked by mistake knows to email us instead.
+    const reason = spamReason({ payload, ...data });
+    if (reason) {
+      console.warn(`Contact request blocked: ${reason}`);
+      return Response.json({ error: "Request rejected." }, { status: 400 });
     }
 
     const smtpHost = process.env.SMTP_HOST;

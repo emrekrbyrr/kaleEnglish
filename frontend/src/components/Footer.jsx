@@ -1,6 +1,25 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin, Linkedin, Instagram } from "lucide-react";
+import LanguageLinks from "@/components/LanguageLinks";
 import { companyInfo } from "../mock";
+
+const productLinks = [
+  { path: "/products/electric-suspended-platform", label: "Electric Suspended Platform" },
+  { path: "/products/mast-climbing-work-platform", label: "Mast Climbing Work Platform" },
+  { path: "/products/turning-climber-platform", label: "Turning Climber" },
+  { path: "/products/suspension-rigs-davits-monorails", label: "Davits & Monorails" },
+  { path: "/products/hoists-spare-parts", label: "Hoists & Spare Parts" },
+];
+
+const marketLinks = [
+  { path: "/suspended-platform-manufacturer-turkey", label: "Turkey" },
+  { path: "/suspended-cradle-hire-uk", label: "United Kingdom" },
+  { path: "/suspended-platform-rental-germany", label: "Germany" },
+  { path: "/suspended-platform-rental-nigeria", label: "Nigeria" },
+  { path: "/suspended-platform-rental-ghana", label: "Ghana" },
+  { path: "/suspended-platform-rental-kenya", label: "Kenya" },
+  { path: "/suspended-platform-rental-south-africa", label: "South Africa" },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -8,7 +27,7 @@ const Footer = () => {
   return (
     <footer className="bg-slate-900 text-slate-300">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
           <div>
             <h3 className="text-white text-lg font-bold mb-4">{companyInfo.name}</h3>
@@ -51,17 +70,23 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="text-white text-sm font-semibold mb-4">Our Services</h4>
-            <ul className="space-y-2">
-              <li className="text-sm">Suspended Scaffold Rental</li>
-              <li className="text-sm">Suspended Scaffold Sales</li>
-              <li className="text-sm">Installation Services</li>
-              <li className="text-sm">Maintenance & Support</li>
-              <li className="text-sm">Engineering Solutions</li>
-            </ul>
-          </div>
+          {[
+            { title: "Products", links: productLinks },
+            { title: "Markets", links: marketLinks },
+          ].map(({ title, links }) => (
+            <div key={title}>
+              <h4 className="text-white text-sm font-semibold mb-4">{title}</h4>
+              <ul className="space-y-2">
+                {links.map((link) => (
+                  <li key={link.path}>
+                    <Link href={link.path} className="text-sm hover:text-red-400 transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           {/* Contact */}
           <div>
@@ -88,7 +113,8 @@ const Footer = () => {
             {/* Social Media & Logo */}
             <div className="flex items-center space-x-4 mt-6">
               <a 
-                href="https://www.kaleplatform.com" 
+                href="https://www.kaleplatform.com"
+                aria-label="Kale Platform website"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-slate-700 hover:bg-red-600 transition-colors flex items-center justify-center text-white font-bold text-lg"
@@ -96,7 +122,8 @@ const Footer = () => {
                 K
               </a>
               <a 
-                href="https://www.linkedin.com/company/kale-platform/" 
+                href="https://www.linkedin.com/company/kale-platform/"
+                aria-label="LinkedIn"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="hover:text-red-400 transition-colors"
@@ -104,7 +131,8 @@ const Footer = () => {
                 <Linkedin className="w-5 h-5" />
               </a>
               <a 
-                href="https://www.instagram.com/kale_platform" 
+                href="https://www.instagram.com/kale_platform"
+                aria-label="Instagram"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="hover:text-red-400 transition-colors"
@@ -112,7 +140,8 @@ const Footer = () => {
                 <Instagram className="w-5 h-5" />
               </a>
               <a 
-                href="https://www.youtube.com/channel/UC7hO-P7SET0U-I7x8TWxwBA" 
+                href="https://www.youtube.com/channel/UC7hO-P7SET0U-I7x8TWxwBA"
+                aria-label="YouTube"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="hover:text-red-400 transition-colors"
@@ -127,11 +156,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-800 mt-8 pt-8">
-          <div className="text-center mb-4">
-            <p className="text-sm text-slate-400">
-              KaleLift supports export projects across Africa and Europe.
-            </p>
-          </div>
+          <LanguageLinks className="justify-center mb-6" />
           <p className="text-sm text-slate-400 text-center">
             © {currentYear} {companyInfo.name}. All rights reserved.
           </p>

@@ -4,10 +4,12 @@
 export const companyInfo = {
   name: "KaleLift",
   tagline: "Suspended access solutions for Africa & Europe",
-  description: "KaleLift delivers certified suspended platforms, rentals, and on-site support for projects across Africa and Europe.",
+  description: "KaleLift is the export brand of Kale Platform, an Istanbul manufacturer of electric suspended platforms and mast climbing work platforms for sale and rental across Africa and Europe.",
   email: "sales@kaleplatform.com",
   phone: "+90 539 573 4636",
+  whatsapp: "902122125973",
   address: "Büyükçekmece, Istanbul, Turkey",
+  streetAddress: "Güzelce Mah. Bizim Evler Sitesi 374/E",
   warehouseAddress: "Johannesburg, Gauteng, 2001, South Africa",
   established: "2003"
 };
@@ -22,92 +24,102 @@ export const stats = [
 export const products = [
   {
     id: 1,
-    name: "Suspended Scaffold",
+    name: "Electric Suspended Platform",
     slug: "suspended-scaffold",
-    description: "Heavy-duty suspended platform packages for high-rise facades and maintenance work. Our ZLP800-based systems deliver up to 800 kg rated load with modular deck lengths, certified hoists, and export-ready documentation.",
+    href: "/products/electric-suspended-platform",
+    alt: "Electric suspended platform with two hoists, also called a building cradle or swing stage",
+    description: "Rope-suspended working platform for high-rise facades, also known as a building cradle, gondola or swing stage. Modular decks from 2 to 10 m carry 500 to 1000 kg depending on deck length and hoist.",
     features: [
-      "CE & TSE certified assemblies",
-      "Rated load up to 800 kg",
-      "Modular deck lengths",
-      "Dual safety locks",
-      "Electric or manual drive kits"
+      "Built to EN 1808, CE marked and TSE certified",
+      "Modular deck lengths from 2 to 10 m",
+      "500 to 1000 kg depending on length and hoist",
+      "Blockstop safety brake on a secondary rope",
+      "Double-deck, corner, bosun chair and 4-hoist versions"
     ],
-    applications: ["High-rise construction", "Facade restoration", "Exterior maintenance", "Window installation"]
+    applications: ["Painting and render", "External insulation", "Glazing and panels", "Facade cleaning"]
   },
   {
     id: 2,
-    name: "Facade Platform",
+    name: "Mast Climbing Work Platform",
     slug: "facade-platform",
-    description: "Facade access platforms engineered for envelope installation and refurbishment. Modular suspended platform layouts with SWP compliance and options for wind protection, suited to African and European site conditions.",
+    href: "/products/mast-climbing-work-platform",
+    alt: "Single and twin mast climbing work platforms with rack and pinion drive",
+    description: "Rack-and-pinion facade platform that climbs a mast anchored to the building. It carries its load to the ground, so it handles heavy cladding and several crews at once.",
     features: [
-      "Modular span planning",
-      "Corrosion-resistant finish",
-      "Fast rigging and relocation",
-      "Multiple deck widths",
-      "Guardrail and toe-board kits"
+      "Load capacity up to 3,000 kg",
+      "Working height up to 150 m",
+      "Platform width of 30 m, up to 40 m in special layouts",
+      "Single or twin mast",
+      "Modular for transport in containers and trucks"
     ],
-    applications: ["Facade installation", "Cladding", "Renovation", "Inspection"]
+    applications: ["Precast and GRC panels", "Stone and ceramic cladding", "Curtain walling", "Brickwork"]
   },
   {
     id: 3,
     name: "Monorail System",
     slug: "monorail",
-    description: "Single-rail suspended access for long, linear structures where standard platforms are impractical. Ideal for industrial bays, hangars, and production lines.",
+    href: "/products/suspension-rigs-davits-monorails",
+    alt: "Motorised monorail trolley for moving a suspended platform along a facade",
+    description: "Aluminium or steel roof track that lets a suspended platform travel sideways along the facade, so crews spend less time re-rigging between drops.",
     features: [
-      "Compact single-rail track",
-      "Smooth trolley movement",
-      "Low clearance operation",
-      "Heavy-duty steel frame",
+      "Aluminium or steel track",
+      "Platform moves sideways without re-rigging",
+      "Compact track along the roof edge or slab",
       "Custom rail lengths"
     ],
-    applications: ["Industrial maintenance", "Warehouse aisles", "Shipyards", "Aircraft hangars"]
+    applications: ["Long facades", "Repetitive drops", "Facade maintenance", "Industrial buildings"]
   },
   {
     id: 4,
-    name: "Matafora System",
+    name: "Davit System (Matafora)",
     slug: "matafora",
-    description: "Specialized matafora systems for complex geometry access. Engineered outrigger layouts provide stable reach around corners and stepped facades.",
+    href: "/products/suspension-rigs-davits-monorails",
+    alt: "Roof davit arm for suspending a facade access platform",
+    description: "Davit arms that suspend a platform from fixed roof bases. Suited to offices, hospitals and residences that need repeat facade access without altering the architecture.",
     features: [
-      "Flexible outrigger geometry",
-      "High-strength support arms",
-      "Multi-bay access",
-      "Certified anchoring points",
-      "Engineered per site"
+      "Davit arms on fixed roof bases",
+      "Designed around the building",
+      "Fast to mount and remove",
+      "Suited to repeat maintenance"
     ],
-    applications: ["Bridge construction", "Stadium maintenance", "Curved facades", "Large-scale projects"]
+    applications: ["Office towers", "Hospitals", "Residential towers", "Window cleaning"]
   },
   {
     id: 5,
-    name: "Manlift",
+    name: "Boom & Scissor Lifts (Manlift)",
     slug: "manlift",
-    description: "Compact manlift solutions for vertical access in tight areas. Ideal for maintenance, installation, and inspection tasks where quick setup matters.",
+    alt: "Self-propelled boom lift inside an industrial building",
+    description: "Battery and diesel manlifts for access up to 20 m, for maintenance and installation work where a facade platform would be more than the job needs.",
     features: [
-      "Vertical reach options",
-      "Compact footprint",
-      "Simple controls",
-      "Safety rails",
-      "Indoor/outdoor use"
+      "Access up to 20 m",
+      "Battery and diesel models",
+      "Indoor and outdoor use",
+      "Quick to position"
     ],
     applications: ["Interior maintenance", "Lighting installation", "Inspection work", "Rapid access tasks"]
   },
   {
     id: 6,
-    name: "Accessories & Consoles",
+    name: "Hoists, Suspension Rigs & Spare Parts",
     slug: "accessories",
-    description: "Accessory packages and consoles that complete suspended platform systems, from safety hoists and rigging to guardrails, counterweights, and control boxes.",
+    href: "/products/hoists-spare-parts",
+    alt: "Counterweight roof beams, parapet clamp, steel wire rope and hoists for suspended platforms",
+    description: "Climbing hoists, blockstop brakes, steel wire ropes, control panels, counterweight beams and parapet clamps for suspended platforms.",
     features: [
-      "Compatible with KaleLift systems",
-      "Rapid spare parts",
-      "Certified safety components",
-      "Upgrade kits available",
-      "Technical support"
+      "Climbing hoists and blockstop brakes",
+      "Steel wire ropes and control panels",
+      "Mobile counterweight roof beams",
+      "Parapet clamps",
+      "Custom brackets for difficult roofs"
     ],
-    applications: ["System upgrades", "Replacement parts", "Custom solutions", "Maintenance"]
+    applications: ["Replacement parts", "Roof rigging", "System upgrades", "Maintenance"]
   },
   {
     id: 7,
     name: "Turning Platform (Turning Climber)",
     slug: "turning-platform",
+    href: "/products/turning-climber-platform",
+    alt: "Turning Climber platform rotated at a balcony on a curved high-rise facade",
     description: "Designed by our in-house engineering team, this patented platform removes the limits of traditional suspended scaffold systems. It rotates up to 90 degrees around its own axis, letting crews change facade lines instantly without dismantling the platform. During turning, the platform forms a plus-shaped layout to reach inner corners and recessed architectural details.",
     features: [
       "Patented 90-degree turning system",

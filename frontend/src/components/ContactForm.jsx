@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 
 const initialFormState = {
@@ -10,12 +10,34 @@ const initialFormState = {
   company: "",
   message: "",
   consent: false,
+  fax_number: "",
 };
 
-const ContactForm = () => {
+const defaultLabels = {
+  name: "Full Name",
+  email: "Email Address",
+  phone: "Phone Number (with country code)",
+  company: "Company Name",
+  message: "Message",
+  messagePlaceholder: "Building height, facade width, type of work, delivery city, buy or rent...",
+  consent:
+    "I consent to the storage and processing of my personal data in accordance with Law No. 6698 on the Protection of Personal Data, and I agree to be contacted.",
+  consentError: "Please accept the data processing consent to continue.",
+  submit: "Send Message",
+  sending: "Sending...",
+  success: "Message sent successfully! We will get back to you soon.",
+  error: "Failed to send message. Please try again or contact us directly.",
+};
+
+const ContactForm = ({ labels: t = defaultLabels }) => {
   const [formData, setFormData] = useState(initialFormState);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
+  const openedAt = useRef(0);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
@@ -32,7 +54,7 @@ const ContactForm = () => {
     if (!formData.consent) {
       setStatus({
         type: "error",
-        message: "Please accept the privacy policy to continue.",
+        message: t.consentError,
       });
       return;
     }
@@ -45,7 +67,11 @@ const ContactForm = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          page: window.location.pathname,
+          elapsed: Date.now() - openedAt.current,
+        }),
       });
 
       if (!response.ok) {
@@ -54,13 +80,13 @@ const ContactForm = () => {
 
       setStatus({
         type: "success",
-        message: "Message sent successfully! We will get back to you soon.",
+        message: t.success,
       });
       setFormData(initialFormState);
     } catch (error) {
       setStatus({
         type: "error",
-        message: "Failed to send message. Please try again or contact us directly.",
+        message: t.error,
       });
     } finally {
       setIsSubmitting(false);
@@ -69,9 +95,21 @@ const ContactForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Spam trap: hidden from people and screen readers, filled in by bots. */}
+      <div className="hidden" aria-hidden="true">
+        <input
+          type="text"
+          name="fax_number"
+          aria-label="Leave empty"
+          value={formData.fax_number}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">
-          Full Name *
+          {t.name} *
         </label>
         <input
           type="text"
@@ -81,13 +119,12 @@ const ContactForm = () => {
           onChange={handleChange}
           required
           className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
-          placeholder="John Doe"
         />
       </div>
 
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
-          Email Address *
+          {t.email} *
         </label>
         <input
           type="email"
@@ -97,13 +134,12 @@ const ContactForm = () => {
           onChange={handleChange}
           required
           className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
-          placeholder="john@example.com"
         />
       </div>
 
       <div>
         <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-2">
-          Phone Number
+          {t.phone}
         </label>
         <input
           type="tel"
@@ -112,13 +148,12 @@ const ContactForm = () => {
           value={formData.phone}
           onChange={handleChange}
           className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
-          placeholder="+90 XXX XXX XX XX"
         />
       </div>
 
       <div>
         <label htmlFor="company" className="block text-sm font-medium text-slate-700 mb-2">
-          Company Name
+          {t.company}
         </label>
         <input
           type="text"
@@ -127,13 +162,12 @@ const ContactForm = () => {
           value={formData.company}
           onChange={handleChange}
           className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
-          placeholder="Your Company"
         />
       </div>
 
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">
-          Message *
+          {t.message} *
         </label>
         <textarea
           id="message"
@@ -143,11 +177,11 @@ const ContactForm = () => {
           required
           rows={5}
           className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all resize-none"
-          placeholder="Tell us about your project requirements..."
+          placeholder={t.messagePlaceholder}
         ></textarea>
       </div>
 
-      <div className="flex items-start space-x-2">
+      <div className="flex items-start gap-2">
         <input
           type="checkbox"
           id="consent"
@@ -157,8 +191,7 @@ const ContactForm = () => {
           className="mt-1 w-4 h-4 text-red-600 border-slate-300 rounded focus:ring-red-500"
         />
         <label htmlFor="consent" className="text-sm text-slate-600">
-          I consent to the storage and processing of my personal data in accordance with
-          Law No. 6698 on the Protection of Personal Data, and I agree to be contacted.
+          {t.consent}
         </label>
       </div>
 
@@ -177,14 +210,14 @@ const ContactForm = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full flex items-center justify-center space-x-2 px-6 py-4 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors font-medium"
+        className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors font-medium"
       >
         {isSubmitting ? (
-          <span>Sending...</span>
+          <span>{t.sending}</span>
         ) : (
           <>
             <Send className="w-5 h-5" />
-            <span>Send Message</span>
+            <span>{t.submit}</span>
           </>
         )}
       </button>

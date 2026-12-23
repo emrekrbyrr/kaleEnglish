@@ -1,9 +1,5 @@
-# Allow all crawlers
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Sitemap location
 Sitemap: https://kalelift.com/sitemap.xml
-
-# Crawl-delay for respectful crawling
-Crawl-delay: 1

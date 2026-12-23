@@ -1,43 +1,39 @@
 import Link from "next/link";
 import { CheckCircle, ArrowRight, MapPin } from "lucide-react";
-import { SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import SpecTable from "@/components/SpecTable";
+import WhatsAppLink from "@/components/WhatsAppLink";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
+
+const specs = [
+  ["Deck length", "2 to 10 m, modular"],
+  ["Load capacity", "500 to 1000 kg, depending on deck length and hoist"],
+  ["Safety", "Blockstop secondary brake, overload sensor and limit switches"],
+  ["Roof support", "Counterweight beams, parapet clamps, davits or monorail"],
+  ["Standard", "EN 1808, CE marked, TSE certified"],
+  ["Heavy cladding", "Mast climbing work platform, up to 3,000 kg"],
+];
 
 export default function CountryLandingPage({ country }) {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: country.faq.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
-
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "Suspended platform and swing stage rental",
-    provider: {
-      "@type": "Organization",
-      name: "KaleLift",
-      url: SITE_URL,
-    },
-    areaServed: {
-      "@type": "Country",
-      name: country.name,
-    },
-    description: country.metaDescription,
-  };
+  const path = `/${country.slug}`;
 
   return (
     <div className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      <JsonLd data={faqSchema(country.faq)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Rental", path: "/suspended-platform-rental-africa-europe" },
+          { name: country.name, path },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      <JsonLd
+        data={serviceSchema({
+          name: "Suspended platform rental",
+          description: country.metaDescription,
+          path,
+          areaServed: { "@type": "Country", name: country.name },
+        })}
       />
 
       <section className="pt-32 pb-16 px-4 bg-gradient-to-br from-gray-50 to-gray-100">
@@ -64,13 +60,24 @@ export default function CountryLandingPage({ country }) {
                 <span>Get a Quote for {country.name}</span>
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <a
-                href="tel:+905395734636"
-                className="px-8 py-4 bg-white text-slate-700 border-2 border-gray-300 rounded-lg hover:border-red-600 hover:text-red-600 transition-all font-medium"
-              >
-                Call: +90 539 573 4636
-              </a>
+              <WhatsAppLink />
             </div>
+            <p className="mt-6 text-slate-600">
+              Or call{" "}
+              <a href="tel:+905395734636" className="font-medium hover:text-red-600">
+                +90 539 573 4636
+              </a>
+            </p>
+            {country.localPage ? (
+              <a
+                href={country.localPage.path}
+                hrefLang={country.localPage.lang}
+                lang={country.localPage.lang}
+                className="inline-block mt-4 text-red-600 font-medium hover:underline"
+              >
+                {country.localPage.label}
+              </a>
+            ) : null}
           </div>
         </div>
       </section>
@@ -93,6 +100,30 @@ export default function CountryLandingPage({ country }) {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
+            Platform Specifications
+          </h2>
+          <SpecTable rows={specs} />
+          <p className="mt-6 text-slate-600 text-center">
+            See the full details for{" "}
+            <Link href="/products/electric-suspended-platform" className="text-red-600 hover:underline">
+              electric suspended platforms
+            </Link>{" "}
+            and{" "}
+            <Link href="/products/mast-climbing-work-platform" className="text-red-600 hover:underline">
+              mast climbers
+            </Link>
+            , or read what affects the{" "}
+            <Link href="/guides/suspended-platform-price" className="text-red-600 hover:underline">
+              suspended platform price
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

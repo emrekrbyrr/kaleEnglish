@@ -7,7 +7,8 @@ const navLinks = [
   { path: "/", label: "Home" },
   { path: "/about", label: "About Us" },
   { path: "/products", label: "Products" },
-  { path: "/suspended-platform-rental-africa-europe", label: "Rental Services" },
+  { path: "/suspended-platform-rental-africa-europe", label: "Rental" },
+  { path: "/guides/suspended-platform-price", label: "Price Guide" },
   { path: "/contact", label: "Contact" },
 ];
 
@@ -18,9 +19,9 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center space-x-2">
             <Image
-              src="https://customer-assets.emergentagent.com/job_f26ed2bd-7f38-45ed-a0bc-2f5ec395f275/artifacts/5mgkyw4x_kaleliftlogo.png"
+              src="/kalelift-logo.png"
               alt="KaleLift"
-              width={140}
+              width={160}
               height={40}
               priority
               className="h-10 w-auto"
